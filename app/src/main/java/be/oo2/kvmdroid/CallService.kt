@@ -66,7 +66,11 @@ class CallService : Service() {
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_call)
             .setContentTitle(name)
-            .setContentText(if (muted) "Remote audio · microphone muted" else "Remote audio · microphone on")
+            .setContentText(when (session?.audio?.value) {
+                AudioState.On -> if (muted) "Remote audio · microphone muted" else "Remote audio · microphone on"
+                AudioState.Starting -> "Connecting remote audio…"
+                else -> "Remote audio unavailable"
+            })
             .setContentIntent(open)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

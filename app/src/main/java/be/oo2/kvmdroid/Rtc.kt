@@ -37,7 +37,8 @@ class RtcSession(
     interface Events {
         fun onVideoTrack(track: VideoTrack)
         fun onStatus(status: HdmiStatus)
-        fun onConnected()
+        fun onVideoConnected()
+        fun onAudioState(state: RtcAudioLink.PeerState)
         fun onClosed(reason: String, code: Int)
     }
 
@@ -154,11 +155,21 @@ class RtcSession(
 
         override fun onConnectionChange(state: PeerConnection.PeerConnectionState) {
             Log.d("RtcSession", "$kind: $state")
-            if (kind != "video" || closed) return
-            when (state) {
-                PeerConnection.PeerConnectionState.CONNECTED -> events.onConnected()
-                PeerConnection.PeerConnectionState.FAILED -> events.onClosed("WebRTC connection failed", 0)
-                else -> {}
+            if (closed) return
+            when (kind) {
+                "video" -> when (state) {
+                    PeerConnection.PeerConnectionState.CONNECTED -> events.onVideoConnected()
+                    PeerConnection.PeerConnectionState.FAILED,
+                    PeerConnection.PeerConnectionState.CLOSED -> events.onClosed("WebRTC video connection ended ($state)", 0)
+                    else -> Unit
+                }
+                "audio" -> when (state) {
+                    PeerConnection.PeerConnectionState.CONNECTED -> events.onAudioState(RtcAudioLink.PeerState.CONNECTED)
+                    PeerConnection.PeerConnectionState.DISCONNECTED -> events.onAudioState(RtcAudioLink.PeerState.DISCONNECTED)
+                    PeerConnection.PeerConnectionState.FAILED,
+                    PeerConnection.PeerConnectionState.CLOSED -> events.onAudioState(RtcAudioLink.PeerState.ENDED)
+                    else -> Unit
+                }
             }
         }
 

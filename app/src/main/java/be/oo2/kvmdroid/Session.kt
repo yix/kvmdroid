@@ -80,6 +80,7 @@ class KvmSession(private val ctx: Context, initial: Device, private val store: D
     private var videoJob: Job? = null
     private var decoder: DirectDecoder? = null
     private var rtc: RtcSession? = null
+    private var rtcAudioRecovery: Job? = null
     private var typing = Channel<suspend () -> Unit>(Channel.UNLIMITED)
     private var typingJob: Job? = null
     private var challenge: String? = null
@@ -218,11 +219,12 @@ class KvmSession(private val ctx: Context, initial: Device, private val store: D
         movePending = false
         keys.clear()
         buttons = 0
-        if (!audioWanted) stopCall()
+        if (!audioWanted) stopCall() else CallService.refresh(ctx)
     }
 
     private fun fail(message: String) {
         state.value = ConnState.Failed(message)
+        audio.value = AudioState.Off
         stopCall()
     }
 
@@ -387,7 +389,10 @@ class KvmSession(private val ctx: Context, initial: Device, private val store: D
         videoWs?.cancel(); videoWs = null
         decoder?.close(); decoder = null
         rtcTrack.value = null
-        rtc?.close(); rtc = null
+        rtcAudioRecovery?.cancel(); rtcAudioRecovery = null
+        val oldRtc = rtc
+        rtc = null
+        oldRtc?.close()
         videoReady.value = false
         gotFrame = false
         live.value = false
@@ -510,31 +515,64 @@ class KvmSession(private val ctx: Context, initial: Device, private val store: D
         // seconds into an H.265 call (Pixel 10, Android 17); revisit with a newer libwebrtc.
         videoMode.value = "H.264 · WebRTC"
         videoAlive = false
-        var everConnected = false
-        val session = RtcSession(ctx, h, hevc = false, object : RtcSession.Events {
-            override fun onVideoTrack(track: VideoTrack) {
-                track.addSink { frame(g) }
-                scope.launch { if (g == gen && rtc != null) rtcTrack.value = track }
-            }
-            override fun onStatus(status: HdmiStatus) { scope.launch { if (g == gen) hdmi.value = status } }
-            override fun onConnected() {
-                scope.launch {
-                    if (g != gen || rtc == null) return@launch
-                    everConnected = true
-                    videoAlive = true
+        val audioLink = RtcAudioLink()
+        lateinit var session: RtcSession
+        fun isCurrent() = g == gen && rtc === session
+
+        fun applyAudio(action: RtcAudioLink.Action?, reason: String) {
+            when (action) {
+                RtcAudioLink.Action.ACTIVATE -> {
+                    rtcAudioRecovery?.cancel(); rtcAudioRecovery = null
                     audio.value = AudioState.On
                     setCommunicationAudio(true)
                     startCall()
+                }
+                RtcAudioLink.Action.WAIT_FOR_RECOVERY -> {
+                    audio.value = AudioState.Starting
+                    CallService.refresh(ctx)
+                    rtcAudioRecovery = scope.launch {
+                        delay(5_000)
+                        if (isCurrent()) applyAudio(audioLink.onTimeout(), "Audio connection did not recover")
+                    }
+                }
+                RtcAudioLink.Action.RECONNECT -> lost("Audio session ended: $reason")
+                RtcAudioLink.Action.FALL_BACK -> rtcUnavailable(g, reason)
+                null -> Unit
+            }
+        }
+
+        session = RtcSession(ctx, h, hevc = false, object : RtcSession.Events {
+            override fun onVideoTrack(track: VideoTrack) {
+                track.addSink { frame(g) }
+                scope.launch { if (isCurrent()) rtcTrack.value = track }
+            }
+
+            override fun onStatus(status: HdmiStatus) { scope.launch { if (isCurrent()) hdmi.value = status } }
+
+            override fun onVideoConnected() {
+                scope.launch {
+                    if (!isCurrent()) return@launch
+                    videoAlive = true
                     markConnected(g)
+                }
+            }
+
+            override fun onAudioState(state: RtcAudioLink.PeerState) {
+                scope.launch {
+                    if (isCurrent()) applyAudio(audioLink.onState(state), "WebRTC audio connection failed")
                 }
             }
 
             override fun onClosed(reason: String, code: Int) {
                 scope.launch {
-                    if (g != gen || rtc == null) return@launch
+                    if (!isCurrent()) return@launch
                     when {
-                        code == 4001 || code == 401 -> { teardown(); state.value = ConnState.NeedsCredentials("Session expired. Sign in again.") }
-                        everConnected -> lost("Audio session ended: $reason")
+                        code == 4001 || code == 401 -> {
+                            audioWanted = false
+                            teardown()
+                            state.value = ConnState.NeedsCredentials("Session expired. Sign in again.")
+                        }
+                        videoAlive || audioLink.hasConnected -> lost("WebRTC session ended: $reason")
                         else -> rtcUnavailable(g, reason)
                     }
                 }
@@ -544,10 +582,15 @@ class KvmSession(private val ctx: Context, initial: Device, private val store: D
         session.setMicMuted(micMuted.value)
         videoJob = scope.launch {
             runCatching { h.post("/api/stream/mode", JSONObject().put("mode", "h264-webrtc")) }
-            if (g != gen) return@launch
+            if (!isCurrent()) return@launch
             session.start()
             delay(10_000)
-            if (rtc === session && !videoAlive) rtcUnavailable(g, "WebRTC did not connect")
+            if (!isCurrent()) return@launch
+            when {
+                !audioLink.hasConnected -> applyAudio(audioLink.onTimeout(), "WebRTC audio did not connect")
+                !videoAlive -> rtcUnavailable(g, "WebRTC video did not connect")
+                else -> Unit
+            }
         }
     }
 
