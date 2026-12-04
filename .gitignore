@@ -5,3 +5,6 @@ local.properties
 *.iml
 .kotlin/
 .claude/settings.local.json
+app/release/
+*.jks
+*.keystore

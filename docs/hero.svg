@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0B1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="440" fill="url(#bg)"/>
+  <rect width="1280" height="440" fill="url(#grid)"/>
+
+  <!-- text -->
+  <g transform="translate(72 0)">
+    <g transform="translate(0 112)">
+      <rect width="56" height="56" rx="14" fill="#1E293B" stroke="#334155"/>
+      <path transform="translate(-26 -26)" fill="#38BDF8" d="M30,36h48a4,4 0,0 1,4 4v26a4,4 0,0 1,-4 4H30a4,4 0,0 1,-4 -4V40a4,4 0,0 1,4 -4zM32,42v22h44V42z"/>
+      <path transform="translate(-26 -26)" fill="#38BDF8" d="M46,74h16v4H46z"/>
+      <path transform="translate(-26 -26)" fill="#FFFFFF" d="M50,45v15l4,-3.5l3,6.5l3,-1.5l-3,-6.5h5z"/>
+    </g>
+    <text x="0" y="238" fill="#FFFFFF" font-size="76" font-weight="800" letter-spacing="-2">KVMDroid</text>
+    <text x="2" y="284" fill="#38BDF8" font-size="28" font-weight="500">Your computer, in your pocket.</text>
+    <text x="2" y="332" fill="#94A3B8" font-size="20">Native Android client for the NanoKVM Go</text>
+    <g font-size="16" font-weight="600" fill="#CBD5E1">
+      <rect x="0" y="356" width="104" height="30" rx="15" fill="#1E293B" stroke="#334155"/>
+      <text x="52" y="376" text-anchor="middle">H.265 video</text>
+      <rect x="114" y="356" width="88" height="30" rx="15" fill="#1E293B" stroke="#334155"/>
+      <text x="158" y="376" text-anchor="middle">Touch</text>
+      <rect x="212" y="356" width="104" height="30" rx="15" fill="#1E293B" stroke="#334155"/>
+      <text x="264" y="376" text-anchor="middle">Keyboard</text>
+      <rect x="326" y="356" width="130" height="30" rx="15" fill="#1E293B" stroke="#334155"/>
+      <text x="391" y="376" text-anchor="middle">Two-way audio</text>
+    </g>
+  </g>
+
+  <!-- remote PC -->
+  <g transform="translate(1096 150)">
+    <rect x="-70" y="0" width="140" height="96" rx="8" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+    <rect x="-62" y="8" width="124" height="80" rx="3" fill="url(#screen)" opacity="0.55"/>
+    <rect x="-12" y="96" width="24" height="18" fill="#475569"/>
+    <rect x="-36" y="114" width="72" height="6" rx="3" fill="#475569"/>
+    <text x="0" y="-16" text-anchor="middle" fill="#64748B" font-size="13" font-weight="600" letter-spacing="1.5">REMOTE PC</text>
+  </g>
+  <!-- KVM box -->
+  <g transform="translate(1096 330)">
+    <rect x="-34" y="-16" width="68" height="32" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+    <circle cx="-18" cy="0" r="4" fill="#22C55E"/>
+    <rect x="-6" y="-3" width="28" height="6" rx="3" fill="#334155"/>
+    <text x="0" y="40" text-anchor="middle" fill="#64748B" font-size="13" font-weight="600" letter-spacing="1.5">NANOKVM GO</text>
+  </g>
+  <path d="M1096 270V314" stroke="#475569" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <!-- link phone ↔ KVM -->
+  <path d="M960 270C1010 270 1020 330 1060 330" fill="none" stroke="url(#wire)" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+
+  <!-- phone (landscape) -->
+  <ellipse cx="748" cy="230" rx="290" ry="170" fill="url(#glow)"/>
+  <g transform="translate(540 104)">
+    <rect width="416" height="244" rx="34" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+    <rect x="14" y="14" width="388" height="216" rx="22" fill="url(#screen)"/>
+    <!-- status pill -->
+    <rect x="28" y="26" width="216" height="26" rx="13" fill="#0F172A" fill-opacity="0.85"/>
+    <circle cx="44" cy="39" r="5" fill="#22C55E"/>
+    <text x="56" y="44" fill="#FFFFFF" font-size="13" font-weight="600">LAN · H.265 · 1080p · 60 fps</text>
+    <!-- window -->
+    <rect x="96" y="66" width="224" height="126" rx="8" fill="#F8FAFC"/>
+    <rect x="96" y="66" width="224" height="20" rx="8" fill="#E2E8F0"/>
+    <rect x="96" y="78" width="224" height="8" fill="#E2E8F0"/>
+    <circle cx="110" cy="76" r="4" fill="#EF4444"/>
+    <circle cx="123" cy="76" r="4" fill="#F59E0B"/>
+    <circle cx="136" cy="76" r="4" fill="#22C55E"/>
+    <g fill="#CBD5E1">
+      <rect x="112" y="100" width="150" height="7" rx="3.5"/>
+      <rect x="112" y="118" width="186" height="7" rx="3.5"/>
+      <rect x="112" y="136" width="120" height="7" rx="3.5"/>
+      <rect x="112" y="154" width="170" height="7" rx="3.5"/>
+      <rect x="112" y="172" width="96" height="7" rx="3.5"/>
+    </g>
+    <!-- cursor + touch ring -->
+    <circle cx="262" cy="150" r="18" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+    <path transform="translate(262 150)" d="M0 0V20L5 15.5L9 24L13 22L9 13.5H16Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- extra keys bar -->
+    <rect x="14" y="200" width="388" height="30" fill="#0F172A" fill-opacity="0.85"/>
+    <g font-size="11" font-weight="700" fill="#E2E8F0" text-anchor="middle">
+      <rect x="64" y="206" width="44" height="18" rx="4" fill="#334155"/><text x="86" y="219">Ctrl</text>
+      <rect x="116" y="206" width="44" height="18" rx="4" fill="#334155"/><text x="138" y="219">Alt</text>
+      <rect x="168" y="206" width="44" height="18" rx="4" fill="#38BDF8"/><text x="190" y="219" fill="#0F172A">Win</text>
+      <rect x="220" y="206" width="44" height="18" rx="4" fill="#334155"/><text x="242" y="219">Esc</text>
+      <rect x="272" y="206" width="44" height="18" rx="4" fill="#334155"/><text x="294" y="219">Tab</text>
+    </g>
+  </g>
+</svg>
