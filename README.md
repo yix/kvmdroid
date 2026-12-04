@@ -23,6 +23,10 @@ the computer. It talks to the KVM directly — no browser, no web UI.
 | 🔁 **Stays connected** | Status pill (route, codec, resolution, fps), "No HDMI signal" / "Capture off" screens with one-tap fixes, auto-reconnect |
 | 🧭 **Easy setup** | LAN discovery, multiple devices, optional Tailscale and ZeroTier addresses (fastest route wins), HTTPS, 2FA, Keystore-encrypted passwords |
 
+## PlayStore early access join link
+https://play.google.com/store/apps/details?id=be.oo2.kvmdroid
+works only from Android device
+
 ## Build
 
 Requires the Android SDK and JDK 25 (Gradle toolchain). The app targets Android 10+ (API 29).
