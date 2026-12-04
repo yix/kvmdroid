@@ -24,8 +24,13 @@ the computer. It talks to the KVM directly — no browser, no web UI.
 | 🧭 **Easy setup** | LAN discovery, multiple devices, optional Tailscale and ZeroTier addresses (fastest route wins), HTTPS, 2FA, Keystore-encrypted passwords |
 
 ## PlayStore early access join link
+You can join on the Android device using this link:
+
 https://play.google.com/store/apps/details?id=be.oo2.kvmdroid
-works only from Android device
+
+Or on the web:
+
+https://play.google.com/apps/testing/be.oo2.kvmdroid
 
 ## Build
 
