@@ -9,7 +9,7 @@
 </p>
 
 **KVMDroid** lets you see and drive a computer's screen, keyboard and mouse from your phone through a
-[Sipeed NanoKVM Go](https://wiki.sipeed.com/nanokvm), from BIOS setup onwards, with nothing installed on
+[Sipeed NanoKVM Go](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_Go/introduction.html), from BIOS setup onwards, with nothing installed on
 the computer. It talks to the KVM directly — no browser, no web UI.
 
 ## Features
@@ -23,7 +23,8 @@ the computer. It talks to the KVM directly — no browser, no web UI.
 | 🔁 **Stays connected** | Status pill (route, codec, resolution, fps), "No HDMI signal" / "Capture off" screens with one-tap fixes, auto-reconnect |
 | 🧭 **Easy setup** | LAN discovery, multiple devices, optional Tailscale and ZeroTier addresses (fastest route wins), HTTPS, 2FA, Keystore-encrypted passwords |
 
-## PlayStore early access join link
+## PlayStore early access
+
 You can join on the Android device using this link:
 
 https://play.google.com/store/apps/details?id=be.oo2.kvmdroid
