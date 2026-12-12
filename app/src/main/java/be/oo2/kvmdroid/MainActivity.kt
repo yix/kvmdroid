@@ -81,6 +81,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -187,7 +188,7 @@ private fun DeviceListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("NanoKVM") },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = { IconButton(onClick = onScan) { Icon(Icons.Default.Search, "Find KVMs on this network") } },
             )
         },

@@ -1,14 +1,14 @@
 # Play Store listing
 
 ## App name (max 30)
-NanoKVM Droid
+KVMDroid
 
 ## Short description (max 80)
 Control computers through your NanoKVM Go: video, touch, keyboard and audio.
 
 ## Full description (max 4000)
 
-NanoKVM Droid is an Android client for the Sipeed NanoKVM Go. It lets you see and control a computer's screen, keyboard and mouse from your phone, from BIOS setup onwards, with no software installed on the computer.
+KVMDroid is an Android client for the Sipeed NanoKVM Go. It lets you see and control a computer's screen, keyboard and mouse from your phone, from BIOS setup onwards, with no software installed on the computer.
 
 **Smooth, low-latency video**
 • H.265 by default, with an automatic switch to H.264 when needed
@@ -46,7 +46,7 @@ NanoKVM Droid is an Android client for the Sipeed NanoKVM Go. It lets you see an
 • HTTPS support and two-factor sign-in
 • Passwords are encrypted with the Android Keystore
 
-NanoKVM Droid is an independent app. It is not affiliated with or endorsed by Sipeed. NanoKVM is a trademark of its respective owner.
+KVMDroid is an independent app. It is not affiliated with or endorsed by Sipeed. NanoKVM is a trademark of its respective owner.
 
 ## Category
 Tools

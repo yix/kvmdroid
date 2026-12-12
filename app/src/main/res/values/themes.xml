@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.NanoKvm" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.KVMDroid" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
     </style>
 </resources>
